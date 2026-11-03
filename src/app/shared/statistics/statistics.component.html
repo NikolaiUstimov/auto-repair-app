@@ -1,0 +1,22 @@
+<main class="statistics">
+  <div class="statistics__content">
+    <a class="statistics__back" routerLink="/">← На главную</a>
+
+    <h1 class="statistics__title">Статистика по месяцам</h1>
+
+    @if (hasData()) {
+      <div class="statistics__filter">
+        <label for="statistics-year" class="statistics__label">Год</label>
+        <select id="statistics-year" class="statistics__select" (change)="onYearChange($event)">
+          @for (year of years(); track year) {
+            <option [value]="year" [selected]="year === activeYear()">{{ year }}</option>
+          }
+        </select>
+      </div>
+
+      <app-monthly-stats-table [stats]="months()" />
+    } @else {
+      <p class="statistics__empty">Данных пока нет - добавьте первую запись о ремонте.</p>
+    }
+  </div>
+</main>

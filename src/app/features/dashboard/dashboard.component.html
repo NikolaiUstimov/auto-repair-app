@@ -25,6 +25,14 @@
     ></app-diagram>
   </section>
 
+  <section class="dashboard__months">
+    <div class="dashboard__months-header">
+      <h2 class="dashboard__months-title">Последние 6 месяцев</h2>
+      <a class="dashboard__months-link" routerLink="/statistics">Вся статистика →</a>
+    </div>
+    <app-monthly-stats-table [stats]="recentMonths()" />
+  </section>
+
   <button class="dashboard__button" routerLink="/repair-list">
     Перейти к записям
   </button>
