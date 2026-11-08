@@ -20,41 +20,8 @@ echarts.use([LineChart, GridComponent, TooltipComponent, LegendComponent, Canvas
 export class DiagramComponent {
   statisticRepair = inject(StatisticRepairService);
 
-  dataRepair = this.statisticRepair.dataRepair;
-
-  private monthlyStats = computed(() => {
-    const groupedData: Record<string, { count: number; total: number }> = {};
-
-    for (const repair of this.dataRepair()) {
-      const [day, month, yearTime] = repair.createdAt.split('.');
-      const year = yearTime.split(' ')[0];
-
-      const key = `${month}.${year}`;
-
-      if (!groupedData[key]) {
-        groupedData[key] = { count: 0, total: 0 };
-      }
-
-      groupedData[key].count++;
-      groupedData[key].total += Number(repair.price);
-    }
-
-    const sortedKeys = Object.keys(groupedData).sort((a, b) => {
-      const [monthA, yearA] = a.split('.').map(Number);
-      const [monthB, yearB] = b.split('.').map(Number);
-
-      return new Date(yearA, monthA - 1).getTime() - new Date(yearB, monthB - 1).getTime();
-    });
-
-    return sortedKeys.map((key) => ({
-      month: key,
-      count: groupedData[key].count,
-      total: groupedData[key].total,
-    }));
-  });
-
   chartOptions = computed<EChartsCoreOption>(() => {
-    const data = this.monthlyStats();
+    const data = this.statisticRepair.monthlyStats();
 
     return {
       textStyle: {
@@ -64,11 +31,11 @@ export class DiagramComponent {
         trigger: 'axis',
       },
       legend: {
-        data: ['Количество авто', 'Общая сумма'],
+        data: ['Ремонтов', 'Общая сумма'],
       },
       xAxis: {
         type: 'category',
-        data: data.map((d) => d.month),
+        data: data.map((d) => `${String(d.month).padStart(2, '0')}.${d.year}`),
       },
       yAxis: [
         {
@@ -82,14 +49,14 @@ export class DiagramComponent {
       ],
       series: [
         {
-          name: 'Количество авто',
+          name: 'Ремонтов',
           type: 'line',
           smooth: true,
           areaStyle: {
             opacity: 0.9,
           },
           yAxisIndex: 0,
-          data: data.map((d) => d.count),
+          data: data.map((d) => d.repairsCount),
         },
         {
           name: 'Общая сумма',

@@ -13,12 +13,16 @@
         <div class="repair-detail__photo-grid">
           @for (item of photos(); track item.photo.id) {
             <div class="repair-detail__photo-item">
-              <img
-                class="repair-detail__photo-thumb"
-                [src]="item.url"
-                alt="Фото авто"
+              <button
+                type="button"
                 (click)="selectedPhotoUrl.set(item.url)"
               >
+                <img
+                  class="repair-detail__photo-thumb"
+                  [src]="item.url"
+                  alt="Фото авто"
+                >
+              </button>
               <button
                 class="repair-detail__photo-remove"
                 type="button"

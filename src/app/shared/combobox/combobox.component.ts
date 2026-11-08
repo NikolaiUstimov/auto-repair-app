@@ -45,6 +45,7 @@ export class ComboboxComponent implements ControlValueAccessor {
     return matches.slice(0, SUGGESTIONS_LIMIT);
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   private onChange = (value: string) => {
     /* заглушка, будет перезаписана через registerOnChange */
   };
