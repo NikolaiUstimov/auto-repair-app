@@ -68,7 +68,66 @@
       <app-field formControlName="nameRepair" id="edit-nameRepair" label="Тип работ" />
       <app-field formControlName="auto" id="edit-auto" label="Авто (марка и модель)" />
       <app-field formControlName="licenseNumber" id="edit-licenseNumber" label="Госномер" />
-      <app-field formControlName="price" id="edit-price" type="number" label="Стоимость" />
+      <app-field formControlName="price" id="edit-price" type="number" label="Стоимость основной работы" />
+
+      <div class="repair-detail__extra" formArrayName="extraWorks">
+        <h3 class="repair-detail__extra-title">Дополнительные работы</h3>
+
+        @for (group of extraWorkGroups(); track group; let i = $index) {
+          <div class="repair-detail__extra-row" [formGroupName]="i">
+            <app-field
+              class="repair-detail__extra-name"
+              formControlName="name"
+              [id]="'edit-extra-name-' + i"
+              label="Название работы"
+            />
+            <app-field
+              class="repair-detail__extra-name"
+              formControlName="price"
+              [id]="'edit-extra-price-' + i"
+              type="number"
+              label="Сумма"
+            />
+            <button
+              class="repair-detail__extra-remove"
+              type="button"
+              title="Удалить работу"
+              aria-label="Удалить работу"
+              (click)="removeExtraWork(i)"
+            >
+              ✕
+            </button>
+          </div>
+        }
+
+        @if (hasInvalidExtraWorks()) {
+          <p class="repair-detail__extra-hint">
+            Заполните название и сумму или удалите пустые строки (пробелы)
+          </p>
+        }
+
+        <app-button
+          variant="secondary"
+          size="small"
+          (action)="addExtraWork()"
+        >
+          + Добавить работу
+        </app-button>
+      </div>
+
+      <div class="repair-detail__summary">
+        @if (extraWorkGroups().length > 0) {
+          <div class="repair-detail__summary-row">
+            <span>Доп. работы</span>
+            <span>{{ extraTotal() | currency: 'RUB' : 'symbol-narrow' : '1.0-2' }}</span>
+          </div>
+        }
+        <div class="repair-detail__summary-row repair-detail__summary-row--total">
+          <span>Итого</span>
+          <span>{{ total() | currency: 'RUB' : 'symbol-narrow' : '1.0-2' }}</span>
+        </div>
+      </div>
+
       <app-field formControlName="comment" id="edit-comment" type="textarea" label="Комментарий" />
 
       <app-button type="submit" variant="primary" size="medium" [disabled]="editForm.invalid || isSaving()" (action)="save()">

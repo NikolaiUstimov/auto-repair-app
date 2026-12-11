@@ -3,7 +3,7 @@
     <p>{{repair.nameRepair}}</p>
     <p>{{repair.auto}}</p>
     <p>{{repair.licenseNumber}}</p>
-    <p>{{repair.price | currency: 'RUB' : 'symbol' : '1.1-1'}}</p>
+    <p>{{getTotal(repair) | currency: 'RUB' : 'symbol' : '1.1-1'}}</p>
     <p>{{repair.createdAt}}</p>
     @if (repair.comment) {
       <p class="card__comment">{{ repair.comment }}</p>

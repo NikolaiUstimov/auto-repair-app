@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { StatisticRepairService } from '../../core/services/statistic-repair.service';
 import { DiagramComponent } from '../../shared/diagram/diagram.component';
 import { MonthlyStatsTableComponent } from '../../shared/monthly-stats-table/monthly-stats-table.component';
+import { RepairUtils } from '../../core/utils/repair-utils';
 
 //Сколько последних месяцев показывать на главной.
 //Если меняешь число — поправь и заголовок «Последние 6 месяцев» в dashboard.component.html
@@ -30,8 +31,6 @@ export class DashboardComponent {
   recentMonths = computed(() => this.statisticRepair.getRecentMonths(RECENT_MONTHS_COUNT));
 
   totalCost: Signal<number> = computed(() => {
-    return this.statisticRepair
-      .dataRepair()
-      .reduce((acc, data) => acc + Number(data.price ? data.price : 0), 0);
+    return RepairUtils.sumTotals(this.statisticRepair.dataRepair());
   });
 }

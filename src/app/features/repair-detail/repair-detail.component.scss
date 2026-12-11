@@ -102,4 +102,75 @@
     flex-direction: column;
     row-gap: 16px;
   }
+
+  &__extra {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 12px;
+  }
+
+  &__extra-title {
+    font-size: v.$font-size-base;
+    color: var(--color-text);
+  }
+
+  //Строка доп. работы: название на всю ширину, ниже сумма и кнопка удаления
+  &__extra-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 8px 10px;
+    width: 100%;
+    padding: 10px;
+    border: var(--border);
+    border-radius: v.$border-radius-s;
+  }
+
+  &__extra-name {
+    grid-column: 1 / -1;
+  }
+
+  &__extra-remove {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: var(--border);
+    border-radius: v.$border-radius-s;
+    color: var(--color-danger);
+    cursor: pointer;
+
+    //В глобальных стилях у button убран outline, поэтому фокус рисуем сами
+    &:focus-visible {
+      outline: 2px solid var(--color-secondary);
+    }
+  }
+
+  &__extra-hint {
+    font-size: v.$font-size-small;
+    color: var(--color-danger);
+  }
+
+  &__summary {
+    display: flex;
+    flex-direction: column;
+    row-gap: 6px;
+    padding: 12px;
+    background-color: var(--color-accent);
+    border-radius: v.$border-radius-s;
+    color: var(--color-text);
+  }
+
+  &__summary-row {
+    display: flex;
+    justify-content: space-between;
+
+    &--total {
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+  }
 }

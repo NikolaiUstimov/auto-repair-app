@@ -1,13 +1,23 @@
 import { DBSchema } from 'idb';
 
+//Дополнительная работа к записи. Видна только на странице детализации,
+//но её сумма входит в итог записи (см. RepairUtils.getTotal)
+export interface ExtraWork {
+  id: string;
+  name: string;
+  price: number;
+}
+
 export interface RepairType {
   id: string;
   createdAt: string;
   nameRepair: string;
   auto: string;
   licenseNumber: string;
+  //Цена основной работы. Итог с доп. работами — через RepairUtils.getTotal(repair)
   price: number;
   comment?: string;
+  extraWorks?: ExtraWork[];
 }
 
 //Отдельный тип для создания записи с фотографией

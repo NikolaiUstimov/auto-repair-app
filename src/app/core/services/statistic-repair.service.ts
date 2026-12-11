@@ -3,6 +3,7 @@ import { RepairType } from '../../types/repair-type';
 import { IndexedDBService } from './indexed-db.service';
 import { DateUtils } from '../utils/date-utils';
 import { MonthlyStat } from '../../types/monthly-stat';
+import { RepairUtils } from '../utils/repair-utils';
 
 @Injectable({
   providedIn: 'root',
@@ -20,10 +21,7 @@ export class StatisticRepairService {
   //Единственное место, где считаются эти цифры: диаграмма, таблица на главной
   //и страница статистики берут их отсюда, поэтому расходиться не могут.
   readonly monthlyStats = computed<MonthlyStat[]>(() => {
-    const groups = new Map<
-      string,
-      { year: number; month: number; repairsCount: number; plates: Set<string>; total: number }
-    >();
+    const groups = new Map<string, { year: number; month: number; repairs: RepairType[] }>();
 
     for (const repair of this.dataRepair()) {
       const date = DateUtils.parseDate(repair.createdAt);
@@ -33,16 +31,11 @@ export class StatisticRepairService {
 
       let group = groups.get(key);
       if (!group) {
-        group = { year, month, repairsCount: 0, plates: new Set<string>(), total: 0 };
+        group = { year, month, repairs: [] };
         groups.set(key, group);
       }
 
-      group.repairsCount++;
-      //Госномер вводится руками — приводим к единому виду, иначе «а458ср» и «А458СР»
-      //посчитались бы за две разные машины
-      group.plates.add(repair.licenseNumber.trim().toUpperCase());
-      //Number(...) || 0 — у старых записей цена могла сохраниться строкой
-      group.total += Number(repair.price) || 0;
+      group.repairs.push(repair);
     }
 
     return [...groups.entries()]
@@ -51,9 +44,15 @@ export class StatisticRepairService {
         key,
         year: group.year,
         month: group.month,
-        repairsCount: group.repairsCount,
-        carsCount: group.plates.size,
-        total: group.total,
+        //Ремонт - это запись; доп. работы отдельными ремонтами не считаются
+        repairsCount: group.repairs.length,
+        //Госномер вводится руками - приводим к единому виду, к uppercase
+        //чтобы не было ошибок из-за разного регистра
+        carsCount: new Set(group.repairs.map((repair) => repair.licenseNumber.trim().toUpperCase()))
+          .size,
+        //Итог записей месяца: основная работа + доп. работы
+        //Доп. сумма относится к месяцу самой записи, а не ко дню, когда её дописали
+        total: RepairUtils.sumTotals(group.repairs),
       }));
   });
 
