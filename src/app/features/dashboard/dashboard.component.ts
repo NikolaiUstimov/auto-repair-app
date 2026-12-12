@@ -21,7 +21,7 @@ export class DashboardComponent {
 
   totalCars: Signal<number> = computed(() => {
     const uniqueAutoLicenseNumber = new Set(
-      this.statisticRepair.dataRepair().map((repair) => repair.licenseNumber),
+      this.statisticRepair.dataRepair().map((repair) => repair.licenseNumber.trim().toUpperCase()),
     );
     return uniqueAutoLicenseNumber.size;
   });
