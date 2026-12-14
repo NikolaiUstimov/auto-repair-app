@@ -168,7 +168,7 @@ export class RepairDetailComponent implements OnInit, OnDestroy {
       name: new FormControl(work?.name ?? '', {
         nonNullable: true,
         //pattern(/\S/) — хотя бы один непробельный символ: «   » не считается названием
-        validators: [Validators.required, Validators.min(0)],
+        validators: [Validators.required, Validators.pattern(/\S/)],
       }),
       price: new FormControl<number | null>(work?.price ?? null, {
         validators: [Validators.required, Validators.min(0)],
