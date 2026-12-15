@@ -4,8 +4,10 @@ import {
   Component,
   computed,
   effect,
+  ElementRef,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { Field } from '../../shared/field/field';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -19,6 +21,7 @@ import { CarCatalogService } from '../../core/services/car-catalog.service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ComboboxComponent } from '../../shared/combobox/combobox.component';
 import { ConfirmService } from '../../core/services/confirm.service';
+import { ViewportScroller } from '@angular/common';
 
 @Component({
   selector: 'app-repair-list',
@@ -37,8 +40,10 @@ import { ConfirmService } from '../../core/services/confirm.service';
 export class RepairListComponent {
   cdr = inject(ChangeDetectorRef);
   #fb = inject(FormBuilder);
+  #viewportScroller = inject(ViewportScroller);
   statisticRepair = inject(StatisticRepairService);
   carCatalog = inject(CarCatalogService);
+  private repairListTitle = viewChild<ElementRef<HTMLElement>>('repairListTitle');
 
   //Сигнал для открытия/скрытия формы записи
   isFormOpen = signal<boolean>(false);
@@ -166,7 +171,15 @@ export class RepairListComponent {
   });
 
   goToPage(page: number): void {
-    this.currentPage.set(Math.min(Math.max(page, 1), this.totalPages()));
+    const newPage = Math.min(Math.max(page, 1), this.totalPages());
+
+    if (newPage === this.currentPage()) return;
+
+    this.currentPage.set(newPage);
+    this.repairListTitle()?.nativeElement.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
   }
 
   nextPage(): void {
