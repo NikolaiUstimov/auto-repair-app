@@ -12,7 +12,14 @@ const RECENT_MONTHS_COUNT = 6;
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CurrencyPipe, RouterLink, DiagramComponent, MonthlyStatsTableComponent],
+  imports: [
+    CurrencyPipe,
+    RouterLink,
+    DiagramComponent,
+    MonthlyStatsTableComponent,
+    RouterLink,
+    RouterLink,
+  ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
 })
